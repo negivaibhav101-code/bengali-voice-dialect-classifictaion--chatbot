@@ -1,0 +1,36 @@
+# Allowlist: GitHub holds ONLY the files the team needs to run the chatbot (4 Dec 2026).
+# Everything else (notes, decisions, logs, report, experiments, Vaibhav's folder) stays on our own machines.
+/*
+!/.gitignore
+!/chatbot/
+/chatbot/*
+!/chatbot/README.md
+!/chatbot/.env.example
+!/chatbot/interview/
+/chatbot/interview/*
+!/chatbot/interview/.gitignore
+!/chatbot/interview/__init__.py
+!/chatbot/interview/captions.py
+!/chatbot/interview/handsfree.py
+!/chatbot/interview/handsfree_test.py
+!/chatbot/interview/hedge_test.py
+!/chatbot/interview/precheck.py
+!/chatbot/interview/prompts.py
+!/chatbot/interview/recorder.py
+!/chatbot/interview/requirements.txt
+!/chatbot/interview/run_interview.py
+!/chatbot/interview/session.py
+!/chatbot/interview/test_edge_cases.py
+!/chatbot/interview/web.py
+!/chatbot/interview/web/
+!/chatbot/interview/scenarios/
+/chatbot/interview/scenarios/*
+!/chatbot/interview/scenarios/edge_cases.json
+
+# never, even inside allowed folders
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.env
+*.wav
