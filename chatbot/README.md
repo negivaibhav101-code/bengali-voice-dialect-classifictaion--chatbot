@@ -99,7 +99,7 @@ All under `chatbot/interview/out/` (never in git, it contains people's voices):
 
 Treat these files as personal data: don't upload or share them without consent and the lab's data rules.
 
-## 6. Several people at the same time (Sir's question)
+## 6. Running several users at once
 
 **Short answer:** three people talking with the same API key will **not** get mixed up. But with today's code they
 must each run their **own copy** (own laptop). On **one** running server only one conversation works at a time.
@@ -145,8 +145,7 @@ PORT=7863 .venv/bin/python -m interview.web &                 # a second server 
 
 | File | What |
 |---|---|
-| `RUN_ON_YOUR_LAPTOP.md` | Longer setup guide and things to try |
-| `WHAT_AND_WHY_v2.md` | What every feature does and why, in plain words |
-| `DECISIONS.md` | Every design choice: options, reasons, risks |
-| `TECHNICAL_OVERVIEW.md` | How the parts fit together |
+| `interview/web.py` | The server: page, WebSocket, start and end of a conversation |
+| `interview/handsfree.py` | The hands-free engine: turns, barge-in, safety hold, reconnect |
+| `interview/session.py` | Conversation rules: topics, timing, language, safety lines |
 | `interview/prompts.py` | Everything the models are told (wording is a placeholder, no native-speaker review yet) |
