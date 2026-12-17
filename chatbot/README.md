@@ -9,7 +9,7 @@ A voice chatbot that has a natural, friendly conversation in Bengali with a pers
 - The person may answer in any language; the bot always replies in Bengali. Subtitles in Hindi and English are
   shown for observers.
 
-Built by Prashant Gautam and Vaibhav Negi (IE624, IIT Bombay, with TCA2I), Nov–Dec 2026.
+
 
 ---
 
