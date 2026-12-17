@@ -1,5 +1,7 @@
 # Bengali voice chatbot
 
+**This repo contains the Bengali voice chatbot used to collect consented, natural Bengali speech. Dialect classification is a separate part of the project and is not in this repo.**
+
 A voice chatbot that has a natural, friendly conversation in Bengali with a person for about five minutes, so that
 (with their consent) we collect natural Bengali speech. It records the person's voice and the full conversation.
 
@@ -19,6 +21,7 @@ A voice chatbot that has a natural, friendly conversation in Bengali with a pers
 |---|---|
 | Python 3.12 | Other 3.11+ versions probably work (not tested) |
 | `ffmpeg` | Used to build the recordings. Check: `ffmpeg -version` |
+| `openssl` | Only for `HTTPS=1` (phones): makes the self-signed certificate. Already installed on macOS |
 | A Gemini API key | Free key: https://aistudio.google.com/apikey (needs a Google account) |
 | Internet | Every turn calls Google's servers |
 | Chrome (laptop or Android) | Safari on iPhone is not tested yet |
@@ -28,7 +31,7 @@ A voice chatbot that has a natural, friendly conversation in Bengali with a pers
 From the `chatbot/` folder:
 
 ```bash
-python3.12 -m venv .venv
+python3 -m venv .venv                                    # Python 3.11 or newer
 .venv/bin/pip install -r interview/requirements.txt     # 4 packages: google-genai, fastapi, uvicorn, websockets
 cp .env.example .env
 ```
@@ -95,7 +98,9 @@ All under `chatbot/interview/out/` (never in git, it contains people's voices):
 |---|---|
 | Person's voice only (16 kHz) | `out/sessions/<id>/person_16k.wav` |
 | Whole conversation, person + bot (24 kHz) | `out/sessions/<id>/conversation_24k.wav` |
-| Details of every turn (what was heard, said, timing, checks) | `out/<date>_handsfree.jsonl` |
+| Text record of each answer: start/end inside `person_16k.wav`, what was heard, language | `out/sessions/<id>/session.json` |
+| The wait the person felt, measured in the browser | `out/sessions/<id>/page_timing.jsonl` |
+| Details of every turn (what was heard, said, timing, checks) | `out/<date>_<time>_handsfree.jsonl` (push-to-talk: `out/<date>_<time>_web_chat.jsonl`) |
 
 Treat these files as personal data: don't upload or share them without consent and the lab's data rules.
 
@@ -112,14 +117,13 @@ must each run their **own copy** (own laptop). On **one** running server only on
 
 **Delays and limits.** Google limits each project (number of calls per minute and per day, and how many live voice
 conversations can be open at once). The free plan's limits are low and Google does not publish a clear current
-number for live conversations (one old forum report said 3 at once; **verify** on the AI Studio quota page for your
-project). When a limit is hit, Google refuses the call: you see "could not connect" at Start, or a slower turn while
-the bot falls back to another text model. It does **not** mix up conversations. Each turn also makes about 3–4
-small text-model calls (safety check, topic check, subtitles), so 3 people use those limits about 3× as fast.
+number for live conversations (**check** the AI Studio quota page for your project). When a limit is hit, Google refuses the call: you see "could not connect" at Start, or a slower turn while
+the bot falls back to another text model. It does **not** mix up conversations. Each turn also makes several
+small text-model calls (for example the safety check, topic check and subtitles), so 3 people use those limits
+about 3× as fast.
 
 **Recommendation:** for a test with several people, give each person their own key from their own Google account,
-or use a paid project (Google lists much higher limits there, e.g. up to 1,000 live sessions per project on
-Google Cloud). For real use by many people, the server needs the "one conversation per connection" fix and should
+or use a paid project (Google lists much higher limits for paid projects). For real use by many people, the server needs the "one conversation per connection" fix and should
 run on a lab server or a hosted service, not a laptop.
 
 ## 7. Tests
@@ -137,7 +141,7 @@ PORT=7863 .venv/bin/python -m interview.web &                 # a second server 
 
 - Can jump to a new topic while the person is still on theirs, and sometimes does not answer the person's own
   questions (our topic rules and prompt; fixes proposed).
-- After very short words ("okay") a reply can wait 6–7 s (safety check runs twice).
+- After very short words ("okay") the reply can be noticeably slower.
 - English subtitles may spell a name differently each time (the bot itself says it consistently).
 - Not tested yet: real Bengali speakers, background noise, earphones, iPhone, campus Wi-Fi, several users at once.
 
